@@ -1,0 +1,239 @@
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) mii/1.1.2
+
+The following have been reloaded with a version change:
+  1) StdEnv/2023 => StdEnv/2020           5) libfabric/1.18.0 => libfabric/1.10.1
+  2) gcccore/.12.3 => gcccore/.9.3.0      6) openmpi/4.1.5 => openmpi/4.0.3
+  3) gentoo/2023 => gentoo/2020           7) ucx/1.14.1 => ucx/1.8.0
+  4) imkl/2023.2.0 => imkl/2020.1.217
+
+nimble version 0.13.1 is loaded.
+For more information on NIMBLE and a User Manual,
+please visit https://R-nimble.org.
+
+Note for advanced users who have written their own MCMC samplers:
+  As of version 0.13.0, NIMBLE's protocol for handling posterior
+  predictive nodes has changed in a way that could affect user-defined
+  samplers in some situations. Please see Section 15.5.1 of the User Manual.
+
+Attaching package: ‘nimble’
+
+The following object is masked from ‘package:stats’:
+
+    simulate
+
+Loading nimbleEcology. Registering the following distributions:
+ dOcc, dDynOcc, dCJS, dHMM, dDHMM, dNmixture.
+
+sex
+    1     2 
+25458  9657 
+[1] "2025-01-06 09:17:56 PST"
+Defining model
+Building model
+Setting data and initial values
+Checking model sizes and dimensions
+  [Note] This model is not fully initialized. This is not an error.
+         To see which variables are not initialized, use model$initializeInfo().
+         For more information on model initialization, see help(modelInitialization).
+Warning messages:
+1: In nimble::getParam(.self, node, param) :
+  Note that getParam is not available for parameters of dimension greater than two, but other calculations with models are unaffected
+2: In nimble::getParam(.self, node, param) :
+  Note that getParam is not available for parameters of dimension greater than two, but other calculations with models are unaffected
+[1] "built model 2025-01-06 09:25:52"
+Time difference of 7.938655 mins
+===== Monitors =====
+thin = 1: beta.hunt.ad, beta.hunt.juv, beta.p.f, beta.p.L, beta.peakN, eps.p.t, eps.phiA.t, eps.phiJ.t, eps.r.t.ad, eps.r.t.juv, int.p, int.r.ad, int.r.juv, lpjE, lpjH, p.high.f, p.high.m, p.low.f, p.low.m, paE, paH, phi.A, phi.J, pjE, pjH, pjL, r.ad, r.juv, S.pred.peakN, Sa, Sa.mean.p1, Sa.mean.p2, Sa.mean.p3, sigma.p, sigma.phiA, sigma.phiJ, sigma.r.ad, sigma.r.juv, Sj
+===== Samplers =====
+RW sampler (134)
+  - paH[]  (2 elements)
+  - paE[]  (2 elements)
+  - lpjH[]  (2 elements)
+  - lpjE[]  (2 elements)
+  - beta.p.L
+  - beta.p.f
+  - beta.peakN
+  - beta.hunt.ad[]  (2 elements)
+  - beta.hunt.juv[]  (2 elements)
+  - phi.A
+  - phi.J
+  - sigma.phiA
+  - sigma.phiJ
+  - int.p
+  - sigma.p
+  - int.r.ad
+  - sigma.r.ad
+  - int.r.juv
+  - sigma.r.juv
+  - eps.phiA.t[]  (29 elements)
+  - eps.phiJ.t[]  (11 elements)
+  - eps.p.t[]  (29 elements)
+  - eps.r.t.ad[]  (29 elements)
+  - eps.r.t.juv[]  (11 elements)
+[1] "2025-01-06 09:25:55 PST"
+[1] "built MCMC 2025-01-06 09:28:35"
+Compiling
+  [Note] This may take a minute.
+  [Note] Use 'showCompilerOutput = TRUE' to see C++ compilation details.
+Compiling
+  [Note] This may take a minute.
+  [Note] Use 'showCompilerOutput = TRUE' to see C++ compilation details.
+[1] "compiled MCMC and model 2025-01-06 09:36:07"
+Time difference of 10.23753 mins
+NULL
+Time difference of 5.416059 mins
+saved_samples init, run 0 at 2025-01-06 09:41:32
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 1/5, run 1 at 2025-01-06 13:04:28
+saved_samples 1/5, run 1 at 2025-01-06 13:04:29
+saved statelist 1/5, run 1 at 2025-01-06 13:04:29
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 2/5, run 1 at 2025-01-06 16:21:01
+saved_samples 2/5, run 1 at 2025-01-06 16:21:02
+saved statelist 2/5, run 1 at 2025-01-06 16:21:03
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 3/5, run 1 at 2025-01-06 19:37:12
+saved_samples 3/5, run 1 at 2025-01-06 19:37:13
+saved statelist 3/5, run 1 at 2025-01-06 19:37:13
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 4/5, run 1 at 2025-01-06 22:54:25
+saved_samples 4/5, run 1 at 2025-01-06 22:54:28
+saved statelist 4/5, run 1 at 2025-01-06 22:55:00
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 5/5, run 1 at 2025-01-07 02:12:18
+saved_samples 5/5, run 1 at 2025-01-07 02:12:20
+saved statelist 5/5, run 1 at 2025-01-07 02:12:22
+finished run 1 at 2025-01-07 02:12:22 in 16.5137227384249
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 1/5, run 2 at 2025-01-07 05:28:32
+saved_samples 1/5, run 2 at 2025-01-07 05:28:34
+saved statelist 1/5, run 2 at 2025-01-07 05:28:35
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 2/5, run 2 at 2025-01-07 08:44:22
+saved_samples 2/5, run 2 at 2025-01-07 08:44:22
+saved statelist 2/5, run 2 at 2025-01-07 08:44:23
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 3/5, run 2 at 2025-01-07 11:58:32
+saved_samples 3/5, run 2 at 2025-01-07 11:58:34
+saved statelist 3/5, run 2 at 2025-01-07 11:58:35
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 4/5, run 2 at 2025-01-07 15:13:12
+saved_samples 4/5, run 2 at 2025-01-07 15:13:14
+saved statelist 4/5, run 2 at 2025-01-07 15:13:14
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 5/5, run 2 at 2025-01-07 18:28:35
+saved_samples 5/5, run 2 at 2025-01-07 18:28:36
+saved statelist 5/5, run 2 at 2025-01-07 18:28:37
+finished run 2 at 2025-01-07 18:28:37 in 16.2706952535444
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 1/5, run 3 at 2025-01-07 21:44:04
+saved_samples 1/5, run 3 at 2025-01-07 21:44:05
+saved statelist 1/5, run 3 at 2025-01-07 21:44:05
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 2/5, run 3 at 2025-01-08 00:58:32
+saved_samples 2/5, run 3 at 2025-01-08 00:58:35
+saved statelist 2/5, run 3 at 2025-01-08 00:58:35
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 3/5, run 3 at 2025-01-08 04:12:54
+saved_samples 3/5, run 3 at 2025-01-08 04:12:55
+saved statelist 3/5, run 3 at 2025-01-08 04:12:58
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 4/5, run 3 at 2025-01-08 07:27:04
+saved_samples 4/5, run 3 at 2025-01-08 07:27:05
+saved statelist 4/5, run 3 at 2025-01-08 07:27:07
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 5/5, run 3 at 2025-01-08 10:40:07
+saved_samples 5/5, run 3 at 2025-01-08 10:40:09
+saved statelist 5/5, run 3 at 2025-01-08 10:40:11
+finished run 3 at 2025-01-08 10:40:11 in 16.1927982507149
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 1/5, run 4 at 2025-01-08 13:52:57
+saved_samples 1/5, run 4 at 2025-01-08 13:52:58
+saved statelist 1/5, run 4 at 2025-01-08 13:53:00
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 2/5, run 4 at 2025-01-08 17:05:44
+saved_samples 2/5, run 4 at 2025-01-08 17:05:45
+saved statelist 2/5, run 4 at 2025-01-08 17:05:48
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 3/5, run 4 at 2025-01-08 20:18:34
+saved_samples 3/5, run 4 at 2025-01-08 20:18:35
+saved statelist 3/5, run 4 at 2025-01-08 20:18:38
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 4/5, run 4 at 2025-01-08 23:32:21
+saved_samples 4/5, run 4 at 2025-01-08 23:32:22
+saved statelist 4/5, run 4 at 2025-01-08 23:32:23
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 5/5, run 4 at 2025-01-09 02:46:52
+saved_samples 5/5, run 4 at 2025-01-09 02:46:54
+saved statelist 5/5, run 4 at 2025-01-09 02:46:56
+finished run 4 at 2025-01-09 02:46:56 in 16.1126941733228
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 1/5, run 5 at 2025-01-09 06:02:27
+saved_samples 1/5, run 5 at 2025-01-09 06:02:28
+saved statelist 1/5, run 5 at 2025-01-09 06:02:28
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 2/5, run 5 at 2025-01-09 09:18:17
+saved_samples 2/5, run 5 at 2025-01-09 09:18:18
+saved statelist 2/5, run 5 at 2025-01-09 09:18:21
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 3/5, run 5 at 2025-01-09 12:34:27
+saved_samples 3/5, run 5 at 2025-01-09 12:34:29
+saved statelist 3/5, run 5 at 2025-01-09 12:34:30
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 4/5, run 5 at 2025-01-09 15:48:48
+saved_samples 4/5, run 5 at 2025-01-09 15:48:49
+saved statelist 4/5, run 5 at 2025-01-09 15:48:51
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 5/5, run 5 at 2025-01-09 19:01:07
+saved_samples 5/5, run 5 at 2025-01-09 19:01:08
+saved statelist 5/5, run 5 at 2025-01-09 19:01:11
+finished run 5 at 2025-01-09 19:01:11 in 16.2373835982217
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 1/5, run 6 at 2025-01-09 22:12:59
+saved_samples 1/5, run 6 at 2025-01-09 22:13:00
+saved statelist 1/5, run 6 at 2025-01-09 22:13:01
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 2/5, run 6 at 2025-01-10 01:28:28
+saved_samples 2/5, run 6 at 2025-01-10 01:28:43
+saved statelist 2/5, run 6 at 2025-01-10 01:28:44
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 3/5, run 6 at 2025-01-10 04:40:29
+saved_samples 3/5, run 6 at 2025-01-10 04:40:37
+saved statelist 3/5, run 6 at 2025-01-10 04:40:38
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 4/5, run 6 at 2025-01-10 07:50:58
+saved_samples 4/5, run 6 at 2025-01-10 07:51:04
+saved statelist 4/5, run 6 at 2025-01-10 07:51:04
+|-------------|-------------|-------------|-------------|
+|-----------
