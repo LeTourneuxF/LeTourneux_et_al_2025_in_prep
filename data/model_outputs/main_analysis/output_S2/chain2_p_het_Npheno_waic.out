@@ -1,0 +1,327 @@
+
+Lmod is automatically replacing "intel/2020.1.217" with "gcc/9.3.0".
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) blis/0.8.1     2) flexiblas/3.0.4     3) openmpi/4.0.3
+
+nimble version 0.13.1 is loaded.
+For more information on NIMBLE and a User Manual,
+please visit https://R-nimble.org.
+
+Note for advanced users who have written their own MCMC samplers:
+  As of version 0.13.0, NIMBLE's protocol for handling posterior
+  predictive nodes has changed in a way that could affect user-defined
+  samplers in some situations. Please see Section 15.5.1 of the User Manual.
+
+Attaching package: ‘nimble’
+
+The following object is masked from ‘package:stats’:
+
+    simulate
+
+Loading nimbleEcology. Registering the following distributions:
+ dOcc, dDynOcc, dCJS, dHMM, dDHMM, dNmixture.
+
+sex
+    1     2 
+37196 21067 
+[1] TRUE
+[1] 178.1
+[1] 6.326463
+[1] "2023-09-18 13:12:39 EDT"
+Defining model
+  [Note] 'average_yearly_mismatch' is provided in 'constants' but not used in the model code and is being ignored.
+  [Note] 'n.age.save' is provided in 'constants' but not used in the model code and is being ignored.
+  [Note] 'age.keep' is provided in 'constants' but not used in the model code and is being ignored.
+Building model
+Setting data and initial values
+Checking model sizes and dimensions
+  [Note] This model is not fully initialized. This is not an error.
+         To see which variables are not initialized, use model$initializeInfo().
+         For more information on model initialization, see help(modelInitialization).
+Warning messages:
+1: In nimble::getParam(.self, node, param) :
+  Note that getParam is not available for parameters of dimension greater than two, but other calculations with models are unaffected
+2: In nimble::getParam(.self, node, param) :
+  Note that getParam is not available for parameters of dimension greater than two, but other calculations with models are unaffected
+[1] "built model 2023-09-18 16:18:06"
+Time difference of 3.090723 hours
+===== Monitors =====
+thin = 1: beta_prim9, beta.hunt.ad, beta.hunt.juv, beta.ms, beta.p.f, beta.p.L, beta.peakN, eps.p.t, eps.phiA.t, eps.phiJ.t, eps.r.t.ad, eps.r.t.juv, int_age, int.p, int.r.ad, int.r.juv, lpjE, lpjH, mean_ms_all, p.high.f, p.high.m, p.low.f, p.low.m, paE, paH, phi.A, phi.J, pjE, pjH, pjL, r.ad, r.juv, S.pred.ms, S.pred.ms.bin, S.pred.ms.early, S.pred.ms.late, S.pred.ms.med, Sa, Sa.mean.p1, Sa.mean.p2, Sa.mean.p3, sd_mean_ms_all, sd.prim, sd.year.prim, sigma.p, sigma.phiA, sigma.phiJ, sigma.r.ad, sigma.r.juv, Sj.mean.p1, Sj.mean.p2, Sj.mean.p3, Sj.t
+thin2 = 1: logProb_age.at.B, logProb_y
+===== Samplers =====
+RW sampler (26917)
+  - beta_prim9
+  - int_age
+  - sd.prim
+  - sd.year.prim
+  - paH[]  (2 elements)
+  - paE[]  (2 elements)
+  - lpjH[]  (2 elements)
+  - lpjE[]  (2 elements)
+  - beta.p.L
+  - beta.p.f
+  - beta.peakN
+  - beta.ms
+  - beta.hunt.ad[]  (2 elements)
+  - beta.hunt.juv[]  (2 elements)
+  - phi.A
+  - phi.J
+  - sigma.phiA
+  - sigma.phiJ
+  - int.p
+  - sigma.p
+  - int.r.ad
+  - sigma.r.ad
+  - int.r.juv
+  - sigma.r.juv
+  - eps.ageB.t[]  (28 elements)
+  - eps.phiA.t[]  (29 elements)
+  - eps.phiJ.t[]  (29 elements)
+  - eps.p.t[]  (29 elements)
+  - eps.r.t.ad[]  (29 elements)
+  - eps.r.t.juv[]  (29 elements)
+  - age.at.B.est[]  (26714 elements)
+[1] "2023-09-18 16:18:46 EDT"
+[1] "built MCMC 2023-09-18 16:29:37"
+Compiling
+  [Note] This may take a minute.
+  [Note] Use 'showCompilerOutput = TRUE' to see C++ compilation details.
+Compiling
+  [Note] This may take a minute.
+  [Note] Use 'showCompilerOutput = TRUE' to see C++ compilation details.
+[1] "compiled MCMC and model 2023-09-18 16:48:00"
+Time difference of 29.9047 mins
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 1/5, run 1 at 2023-09-18 23:05:28
+saved_samples 1/5, run 1 at 2023-09-18 23:05:31
+matrix logProbs 1/5, run 1 at 2023-09-18 23:05:35
+saved logProbs 1/5, run 1 at 2023-09-18 23:05:40
+saved statelist 1/5, run 1 at 2023-09-18 23:07:21
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 1/5, run 1 at 2023-09-18 23:07:22
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 2/5, run 1 at 2023-09-19 05:26:43
+saved_samples 2/5, run 1 at 2023-09-19 05:26:46
+matrix logProbs 2/5, run 1 at 2023-09-19 05:26:50
+saved logProbs 2/5, run 1 at 2023-09-19 05:26:59
+saved statelist 2/5, run 1 at 2023-09-19 05:28:00
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 2/5, run 1 at 2023-09-19 05:28:01
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 3/5, run 1 at 2023-09-19 11:47:54
+saved_samples 3/5, run 1 at 2023-09-19 11:47:57
+matrix logProbs 3/5, run 1 at 2023-09-19 11:48:02
+saved logProbs 3/5, run 1 at 2023-09-19 11:48:14
+saved statelist 3/5, run 1 at 2023-09-19 11:49:27
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 3/5, run 1 at 2023-09-19 11:49:27
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 4/5, run 1 at 2023-09-19 18:02:30
+saved_samples 4/5, run 1 at 2023-09-19 18:02:32
+matrix logProbs 4/5, run 1 at 2023-09-19 18:02:38
+saved logProbs 4/5, run 1 at 2023-09-19 18:02:55
+saved statelist 4/5, run 1 at 2023-09-19 18:03:41
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 4/5, run 1 at 2023-09-19 18:03:41
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 5/5, run 1 at 2023-09-20 00:32:10
+saved_samples 5/5, run 1 at 2023-09-20 00:32:15
+matrix logProbs 5/5, run 1 at 2023-09-20 00:32:25
+saved logProbs 5/5, run 1 at 2023-09-20 00:32:46
+saved statelist 5/5, run 1 at 2023-09-20 00:35:52
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 5/5, run 1 at 2023-09-20 00:35:53
+finished run 1 at 2023-09-20 00:35:53 in 1.3238943552281
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 1/5, run 2 at 2023-09-20 07:13:19
+saved_samples 1/5, run 2 at 2023-09-20 07:13:20
+matrix logProbs 1/5, run 2 at 2023-09-20 07:13:25
+saved logProbs 1/5, run 2 at 2023-09-20 07:13:30
+saved statelist 1/5, run 2 at 2023-09-20 07:16:25
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 1/5, run 2 at 2023-09-20 07:16:26
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 2/5, run 2 at 2023-09-20 13:52:21
+saved_samples 2/5, run 2 at 2023-09-20 13:52:25
+matrix logProbs 2/5, run 2 at 2023-09-20 13:52:31
+saved logProbs 2/5, run 2 at 2023-09-20 13:52:39
+saved statelist 2/5, run 2 at 2023-09-20 13:55:24
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 2/5, run 2 at 2023-09-20 13:55:24
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 3/5, run 2 at 2023-09-20 20:31:08
+saved_samples 3/5, run 2 at 2023-09-20 20:31:11
+matrix logProbs 3/5, run 2 at 2023-09-20 20:31:19
+saved logProbs 3/5, run 2 at 2023-09-20 20:31:32
+saved statelist 3/5, run 2 at 2023-09-20 20:34:33
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 3/5, run 2 at 2023-09-20 20:34:33
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 4/5, run 2 at 2023-09-21 03:09:13
+saved_samples 4/5, run 2 at 2023-09-21 03:09:17
+matrix logProbs 4/5, run 2 at 2023-09-21 03:09:26
+saved logProbs 4/5, run 2 at 2023-09-21 03:09:42
+saved statelist 4/5, run 2 at 2023-09-21 03:12:58
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 4/5, run 2 at 2023-09-21 03:12:58
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 5/5, run 2 at 2023-09-21 09:36:21
+saved_samples 5/5, run 2 at 2023-09-21 09:36:24
+matrix logProbs 5/5, run 2 at 2023-09-21 09:36:32
+saved logProbs 5/5, run 2 at 2023-09-21 09:36:52
+saved statelist 5/5, run 2 at 2023-09-21 09:39:31
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 5/5, run 2 at 2023-09-21 09:39:31
+finished run 2 at 2023-09-21 09:39:31 in 1.37752711218816
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 1/5, run 3 at 2023-09-21 16:08:26
+saved_samples 1/5, run 3 at 2023-09-21 16:08:30
+matrix logProbs 1/5, run 3 at 2023-09-21 16:08:33
+saved logProbs 1/5, run 3 at 2023-09-21 16:08:38
+saved statelist 1/5, run 3 at 2023-09-21 16:10:59
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 1/5, run 3 at 2023-09-21 16:10:59
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 2/5, run 3 at 2023-09-21 22:33:05
+saved_samples 2/5, run 3 at 2023-09-21 22:33:07
+matrix logProbs 2/5, run 3 at 2023-09-21 22:33:12
+saved logProbs 2/5, run 3 at 2023-09-21 22:33:21
+saved statelist 2/5, run 3 at 2023-09-21 22:36:04
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 2/5, run 3 at 2023-09-21 22:36:04
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 3/5, run 3 at 2023-09-22 05:03:47
+saved_samples 3/5, run 3 at 2023-09-22 05:03:49
+matrix logProbs 3/5, run 3 at 2023-09-22 05:03:55
+saved logProbs 3/5, run 3 at 2023-09-22 05:04:07
+saved statelist 3/5, run 3 at 2023-09-22 05:04:51
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 3/5, run 3 at 2023-09-22 05:04:51
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 4/5, run 3 at 2023-09-22 11:13:15
+saved_samples 4/5, run 3 at 2023-09-22 11:13:16
+matrix logProbs 4/5, run 3 at 2023-09-22 11:13:24
+saved logProbs 4/5, run 3 at 2023-09-22 11:13:40
+saved statelist 4/5, run 3 at 2023-09-22 11:14:26
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 4/5, run 3 at 2023-09-22 11:14:26
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 5/5, run 3 at 2023-09-22 17:28:53
+saved_samples 5/5, run 3 at 2023-09-22 17:28:54
+matrix logProbs 5/5, run 3 at 2023-09-22 17:29:02
+saved logProbs 5/5, run 3 at 2023-09-22 17:29:23
+saved statelist 5/5, run 3 at 2023-09-22 17:30:44
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 5/5, run 3 at 2023-09-22 17:30:44
+finished run 3 at 2023-09-22 17:30:44 in 1.3272404675572
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 1/5, run 4 at 2023-09-22 23:49:01
+saved_samples 1/5, run 4 at 2023-09-22 23:49:06
+matrix logProbs 1/5, run 4 at 2023-09-22 23:49:10
+saved logProbs 1/5, run 4 at 2023-09-22 23:52:59
+saved statelist 1/5, run 4 at 2023-09-22 23:53:40
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 1/5, run 4 at 2023-09-22 23:53:40
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 2/5, run 4 at 2023-09-23 06:11:40
+saved_samples 2/5, run 4 at 2023-09-23 06:11:41
+matrix logProbs 2/5, run 4 at 2023-09-23 06:11:47
+saved logProbs 2/5, run 4 at 2023-09-23 06:21:29
+saved statelist 2/5, run 4 at 2023-09-23 06:22:25
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 2/5, run 4 at 2023-09-23 06:22:25
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 3/5, run 4 at 2023-09-23 12:55:56
+saved_samples 3/5, run 4 at 2023-09-23 12:55:57
+matrix logProbs 3/5, run 4 at 2023-09-23 12:56:03
+saved logProbs 3/5, run 4 at 2023-09-23 12:56:20
+saved statelist 3/5, run 4 at 2023-09-23 12:57:08
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 3/5, run 4 at 2023-09-23 12:57:08
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 4/5, run 4 at 2023-09-23 19:27:14
+saved_samples 4/5, run 4 at 2023-09-23 19:27:14
+matrix logProbs 4/5, run 4 at 2023-09-23 19:27:22
+saved logProbs 4/5, run 4 at 2023-09-23 19:27:41
+saved statelist 4/5, run 4 at 2023-09-23 19:28:30
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 4/5, run 4 at 2023-09-23 19:28:30
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 5/5, run 4 at 2023-09-24 02:02:17
+saved_samples 5/5, run 4 at 2023-09-24 02:02:21
+matrix logProbs 5/5, run 4 at 2023-09-24 02:02:29
+saved logProbs 5/5, run 4 at 2023-09-24 02:05:49
+saved statelist 5/5, run 4 at 2023-09-24 02:06:46
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 5/5, run 4 at 2023-09-24 02:06:46
+finished run 4 at 2023-09-24 02:06:46 in 1.35834839150034
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 1/5, run 5 at 2023-09-24 08:20:28
+saved_samples 1/5, run 5 at 2023-09-24 08:20:29
+matrix logProbs 1/5, run 5 at 2023-09-24 08:20:33
+saved logProbs 1/5, run 5 at 2023-09-24 08:20:38
+saved statelist 1/5, run 5 at 2023-09-24 08:21:21
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 1/5, run 5 at 2023-09-24 08:21:21
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 2/5, run 5 at 2023-09-24 14:31:59
+saved_samples 2/5, run 5 at 2023-09-24 14:32:00
+matrix logProbs 2/5, run 5 at 2023-09-24 14:32:06
+saved logProbs 2/5, run 5 at 2023-09-24 14:32:14
+saved statelist 2/5, run 5 at 2023-09-24 14:32:58
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 2/5, run 5 at 2023-09-24 14:32:58
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 3/5, run 5 at 2023-09-24 20:48:59
+saved_samples 3/5, run 5 at 2023-09-24 20:49:00
+matrix logProbs 3/5, run 5 at 2023-09-24 20:49:06
+saved logProbs 3/5, run 5 at 2023-09-24 20:49:19
+saved statelist 3/5, run 5 at 2023-09-24 20:50:06
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 3/5, run 5 at 2023-09-24 20:50:07
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 4/5, run 5 at 2023-09-25 03:09:38
+saved_samples 4/5, run 5 at 2023-09-25 03:09:39
+matrix logProbs 4/5, run 5 at 2023-09-25 03:09:54
+saved logProbs 4/5, run 5 at 2023-09-25 03:10:11
+saved statelist 4/5, run 5 at 2023-09-25 03:11:29
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 4/5, run 5 at 2023-09-25 03:11:29
+|-------------|-------------|-------------|-------------|
+|-------------------------------------------------------|
+ran chain 5/5, run 5 at 2023-09-25 09:24:37
+saved_samples 5/5, run 5 at 2023-09-25 09:24:38
+matrix logProbs 5/5, run 5 at 2023-09-25 09:24:47
+saved logProbs 5/5, run 5 at 2023-09-25 09:25:07
+saved statelist 5/5, run 5 at 2023-09-25 09:26:10
+  [Warning] There are individual pWAIC values that are greater than 0.4. This may indicate that the WAIC estimate is unstable (Vehtari et al., 2017), at least in cases without grouping of data nodes or multivariate data nodes.
+saved WAIC 5/5, run 5 at 2023-09-25 09:26:10
+finished run 5 at 2023-09-25 09:26:10 in 1.30514127570722
+|-------------|-------------|-------------|-------------|
+|------------------------slurmstepd: error: *** JOB 21162089 ON nl20401 CANCELLED AT 2023-09-25T16:12:41 DUE TO TIME LIMIT ***
