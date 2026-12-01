@@ -70,7 +70,8 @@ mcmc_results_burned<-list(chain1=chain1[burn:dim1,-c(no_est)],chain2=chain2[burn
 #           pdf=F,iter = (dim1-burn))
 
 #Extract summaries for beta.peakN and phi.J
-(param_summ<-MCMCsummary(mcmc_results_burned, params=c('beta.peakN','phi.J')))
+(param_summ<-MCMCsummary(mcmc_results_burned, params=c('beta.peakN','phi.J'))%>%
+    rename(LCI=`2.5%`,median=`50%`,UCI=`97.5%`))
 param_summ$param<-rownames(param_summ)
 rownames(param_summ)<-NULL
 #Compute model predictions
@@ -100,7 +101,7 @@ range.peakN.scaled=seq(from=min(peakN.values$peakN_scaled), to=max(peakN.values$
   
 #Pack all information in a dataframe
 effect_peakN<-cbind(preds_peakN, range.peakN.scaled)
-names(effect_peakN)<-c('LCI','mean','UCI','range_mismatch.scaled')
+names(effect_peakN)<-c('LCI','mean','UCI','range_peakN.scaled')
 
 #Include peak nitrogen date on original variable scale
 effect_peakN$peakN_original<-(range.peakN.scaled*sd_pheno)+mean_pheno
