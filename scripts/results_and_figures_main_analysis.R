@@ -1,14 +1,23 @@
 rm(list=ls())
+
+# Setup ====
 library(ggplot2)
 library(tidyverse)
+library(MCMCvis)
+library(showtext)
+font_families()
+font_add(family='Selawik',regular = 'C:\\Users\\Frederic\\AppData\\Local\\Microsoft\\Windows\\Fonts\\selawik.semilight.ttf',bold='C:\\Users\\Frederic\\AppData\\Local\\Microsoft\\Windows\\Fonts\\selawik.semibold.ttf')
+showtext_auto()
+library(gridExtra)
 
 #Function for 'not in'
 '%!in%' <- function(x,y)!('%in%'(x,y))
 
-wd.save<-'~/recherche/these_FL/chap5/juvmismatch/analysis/with_WAIC/p_het_N_pheno_WAIC/'
+wd.save<-"data/model_outputs/main_analysis/"
 
 
 # #Load results from 3 chains
+#Chain 1
 c1r1<-readRDS(paste0(wd.save,"output_S1/result_chain1/chain1_run1.RDS"))
 c1r2<-readRDS(paste0(wd.save,"output_S1/result_chain1/chain1_run2.RDS"))
 c1r3<-readRDS(paste0(wd.save,"output_S1/result_chain1/chain1_run3.RDS"))
@@ -28,8 +37,7 @@ c1r14<-readRDS(paste0(wd.save,"output_S3/result_chain1/chain1_run3.RDS"))
 c1r15<-readRDS(paste0(wd.save,"output_S3/result_chain1/chain1_run4.RDS"))
 c1r16<-readRDS(paste0(wd.save,"output_S3/result_chain1/chain1_run5.RDS"))
 
-
-
+#Chain 2
 c2r1<-readRDS(paste0(wd.save,"output_S1/result_chain2/chain2_run1.RDS"))
 c2r2<-readRDS(paste0(wd.save,"output_S1/result_chain2/chain2_run2.RDS"))
 c2r3<-readRDS(paste0(wd.save,"output_S1/result_chain2/chain2_run3.RDS"))
@@ -49,6 +57,7 @@ c2r14<-readRDS(paste0(wd.save,"output_S3/result_chain2/chain2_run3.RDS"))
 c2r15<-readRDS(paste0(wd.save,"output_S3/result_chain2/chain2_run4.RDS"))
 c2r16<-readRDS(paste0(wd.save,"output_S3/result_chain2/chain2_run5.RDS"))
 
+#Chain 3
 c3r1<-readRDS(paste0(wd.save,"output_S1/result_chain3/chain3_run1.RDS"))
 c3r2<-readRDS(paste0(wd.save,"output_S1/result_chain3/chain3_run2.RDS"))
 c3r3<-readRDS(paste0(wd.save,"output_S1/result_chain3/chain3_run3.RDS"))
@@ -73,19 +82,18 @@ chain1<-rbind(c1r1,c1r2,c1r3,c1r4,c1r5,c1r6,c1r7,c1r8,c1r9,c1r10,c1r11,c1r12,c1r
 chain2<-rbind(c2r1,c2r2,c2r3,c2r4,c2r5,c2r6,c2r7,c2r8,c2r9,c2r10,c2r11,c2r12,c2r13,c2r14,c2r15,c1r16)
 chain3<-rbind(c3r1,c3r2,c3r3,c3r4,c3r5,c3r6,c3r7,c3r8,c3r9,c3r10,c3r11,c3r12,c3r13,c3r14,c3r15)
 
-#If chains didn't run at the same speed, resize to smallest chain size
+#Resize to smallest chain size
 dim1<-min(dim(chain1)[1],dim(chain2)[1],dim(chain3)[1])
 
-# Remove columns with no estimations (i.e. t=1 for capture, recovery, and their random time effects)
+#Remove columns with no estimations (i.e. t=1 for capture, recovery, and their random time effects)
 no_est<-as.numeric(which(c2r1[2,]==0))
-
 
 #Put in a list for MCMCvis package
 mcmc_out<-list(chain1=chain1[1:dim1,-c(no_est)],chain2=chain2[1:dim1,-c(no_est)],chain3=chain3[1:dim1,-c(no_est)])
 
 
 
-# #Read the data if necessary
+# #Read the simulation data ---> put this in another script
 # sim.data<-readRDS(paste0(wd.save,"data_sim_ms_and_sex.RDS"))
 # T.recap.H<-sim.data$T.recap.H             #True recapture high
 # T.recap.L<-sim.data$T.recap.L             #True recapture low
@@ -155,12 +163,12 @@ mcmc_out<-list(chain1=chain1[1:dim1,-c(no_est)],chain2=chain2[1:dim1,-c(no_est)]
 #                       s_paH,s_paE,s_pjH,s_pjE,s_pjL,
 #                       s_Sa.mean.p1,s_Sa.mean.p2,s_Sj.mean.p1,s_Sj.mean.p2)
 
-#each sample burned removes 3 iterations
-library(MCMCvis)
-burn<-1
-burn<-3000
 
+# Check chain mixing and parameter convergence ====
+#Number of samples to remove to have satisfactory convergence
+burn<-1 #To check what the chains look like without burnin
 
+#To look at chain mixing:
 MCMCtrace(mcmc_out,params = c('int_age','beta_prim9','sd.prim','sd.year.prim'),
           pdf=F,iter = (dim1-burn))
 
@@ -175,125 +183,201 @@ MCMCtrace(mcmc_out,params = c("int.r.ad", 'sigma.r.ad',
                               'Sa.mean.p1', 'Sa.mean.p2','Sa.mean.p3', 'Sj.mean.p1', 'Sj.mean.p2','Sj.mean.p3'),
           pdf=F,iter = (dim1-burn))
 
+#Iterations to keep
+burn<-3000
+it.keep<-c(burn:dim1)
 
-#Range of iterations to keep for visualizing results
-#burn<-3000
+#Create new dataset with burin removed
+mcmc_results_burned<-list(chain1=chain1[it.keep,-c(no_est)],chain2=chain2[it.keep,-c(no_est)],chain3=chain3[it.keep,-c(no_est)])
 
-range<-c(burn:dim1)
-
-mcmc_results_burned<-list(chain1=chain1[burn:dim1,-c(no_est)],chain2=chain2[burn:dim1,-c(no_est)],chain3=chain3[burn:dim1,-c(no_est)])
-
-
-
-MCMCsummary(mcmc_results_burned, params=c('paH'))
-
+#To check convergence again
 MCMCsummary(mcmc_results_burned,params = c("int.r.ad", 'sigma.r.ad', 
-                              "int.r.juv", 'sigma.r.juv', 
-                              'int.p', 'sigma.p', 
-                              "phi.A", 'sigma.phiA',
-                              "phi.J", 'sigma.phiJ', 
-                              "beta.peakN",'beta.p.f',"beta.ms",'beta.hunt.ad','beta.hunt.juv','beta.p.L',
-                              'paH','pjH', 'pjL',
-                              'paE','pjE', 
-                              'Sa.mean.p1', 'Sa.mean.p2','Sa.mean.p3', 'Sj.mean.p1', 'Sj.mean.p2','Sj.mean.p3'))
+                                           "int.r.juv", 'sigma.r.juv', 
+                                           'int.p', 'sigma.p', 
+                                           "phi.A", 'sigma.phiA',
+                                           "phi.J", 'sigma.phiJ', 
+                                           "beta.peakN",'beta.p.f',"beta.ms",'beta.hunt.ad','beta.hunt.juv','beta.p.L',
+                                           'paH','pjH', 'pjL',
+                                           'paE','pjE', 
+                                           'Sa.mean.p1', 'Sa.mean.p2','Sa.mean.p3', 'Sj.mean.p1', 'Sj.mean.p2','Sj.mean.p3'))
 
 
-MCMCsummary(mcmc_results_burned, params='beta.p.L')
-MCMCsummary(mcmc_results_burned, params='beta.p.f')
-MCMCtrace(mcmc_results_burned, params='beta.p.L', pdf=F)
-MCMCtrace(mcmc_results_burned, params='beta.p.f', pdf=F, iter=dim1-burn)
 
-#Graphs
+#Specs for figure text
+ax_text_size=60
+ax_title_size=68
+text_font='Selawik'
 
-# Recapture high P
-#summarize results from MCMC
+#Figure 1 Annual survival probabilities ====
+(summary.survie<-MCMCsummary(mcmc_results_burned, params=c('Sa','Sj.t')))
+summary.survie<-bind_rows(summary.survie[1:29,],summary.survie[30,],summary.survie[30:57,])
+summary.survie[30,]<-NA
+
+comp.survival<-data.frame(parameter=rep(c('adults','juveniles'), each=nrow(summary.survie)/2),
+                          time=rep(1:(nrow(summary.survie)/2),times=2),
+                          #sim=c(actual.survival$'Survie adultes',actual.survival$'Survie jeunes'),
+                          mean.est=summary.survie$mean,
+                          lci.est=summary.survie$"2.5%",
+                          uci.est=summary.survie$"97.5%")
+
+
+#Plot fig
+
+update_geom_defaults("text", list(lineheight = 0.3))
+(survival_all<-ggplot(data=comp.survival,
+                      aes(y=mean.est,
+                          x=time+1989,
+                          col=parameter))+
+    geom_vline(xintercept = 1997.4, lty=2)+
+    geom_vline(xintercept = 2007.6, lty=2)+
+    annotate(geom = 'text', x=1993, y=0.65, label = 'Historical\nhunting\nregulations' )+
+    annotate(geom = 'text', x=2002.5, y=0.65, label = 'Special hunting\nregulations in\nCanada only')+
+    annotate(geom = 'text', x=2013.25, y=0.65, label = 'Special hunting\nregulations in\nCanada\nand the USA' )+
+    
+    geom_point(size=4)+
+    geom_line()+
+    scale_color_discrete(type=c('#F28E2B','#4E79A7'))+
+    scale_y_continuous(name='Annual survival probability')+
+    scale_x_continuous(name='Year',breaks = seq(from=1990, to=2020, by=5))+
+    geom_errorbar(aes(ymax=uci.est,ymin=lci.est), width=0.8)+
+    theme_classic()+
+    theme(legend.position = 'none',
+          text=element_text(family=text_font, lineheight = 0.8),
+          plot.tag=element_text(size=ax_text_size),
+          axis.text=element_text(size=ax_text_size, colour="black"),
+          axis.title=element_text(size=ax_title_size, colour="black", face='bold'),
+          geom=element_geom(linewidth=1,family=text_font, fontsize=ax_text_size-10)))
+
+ggsave(survival_all,file='figures/fig1_survival.png', width=6, height=6)
+
+
+# Figure S3.1 recapture probabilities ====
+# Summarize MCMC samples
+# High recapture group
 (summary.recap.H<-MCMCsummary(mcmc_results_burned, params=c('p.high.m','p.high.f')))
 
-#Create data frame with results and true input values
-comp.recap.H<-data.frame(time=rep(1:(nrow(summary.recap.H)/2), times=2),mean.est=summary.recap.H$mean,lci.est=summary.recap.H$"2.5%",uci.est=summary.recap.H$"97.5%", sex=rep(c('males','females'), each=(nrow(summary.recap.H)/2)),capt.gr=rep('high', times=nrow(summary.recap.H)))
-
-#Plot both (red is input)
-ggplot(data=comp.recap.H,
-       aes(y=mean.est,
-           x=time,
-           col=sex))+
-  geom_point()+
-  geom_line()+
-  geom_errorbar(aes(ymax=uci.est,ymin=lci.est), width=0.5)+
-  #geom_point(aes(y=sim), col='black')+
-  #geom_line(aes(y=sim), col='black')+
-  ggtitle(label='recaptures - high')
-
+#Create data frame with results
+comp.recap.H<-data.frame(time=rep(1:(nrow(summary.recap.H)/2)+1, times=2),
+                         mean.est=summary.recap.H$mean,
+                         lci.est=summary.recap.H$"2.5%",
+                         uci.est=summary.recap.H$"97.5%", 
+                         sex=rep(c('males','females'), each=(nrow(summary.recap.H)/2)),
+                         capt.gr=rep('high', times=nrow(summary.recap.H)))
 
 # Recapture low P
-(summary.recap.L<-MCMCsummary(mcmc_results_burned, params=c('p.low.m','p.low.f')))
+summary.recap.L<-MCMCsummary(mcmc_results_burned, params=c('p.low.m','p.low.f'))
 
 #Create data frame with results and true input values
-comp.recap.L<-data.frame(time=rep(1:(nrow(summary.recap.L)/2), times=2),mean.est=summary.recap.L$mean,lci.est=summary.recap.L$"2.5%",uci.est=summary.recap.L$"97.5%", sex=rep(c('males','females'), each=(nrow(summary.recap.L)/2)),capt.gr=rep('low', times=nrow(summary.recap.L)))
-
-ggplot(data=comp.recap.L,
-       aes(y=mean.est,
-           x=time,
-           col=sex))+
-  geom_point()+
-  geom_line()+
-  geom_errorbar(aes(ymax=uci.est,ymin=lci.est), width=0.5)+
-  #geom_point(aes(y=sim), col='black')+
-  #geom_line(aes(y=sim), col='black')+
-  ggtitle(label='recaptures - low')
-
-comp.recap<-rbind(comp.recap.H,comp.recap.L)
-
-
-# comp.recap%>%filter(par%in%c('p.high.f','p.high.m'))
-# 
-# 
-# highm<-comp.recap%>%filter(par%in%c('p.high.m'))
-# highf<-comp.recap%>%filter(par%in%c('p.high.f'))
-# 
-# lowm<-comp.recap%>%filter(par%in%c('p.low.m'))
-# lowf<-comp.recap%>%filter(par%in%c('p.low.f'))
-# 
-# 
-# mean(highf[,2]/highm[,2])
-# mean(lowf[,2]/lowm[,2])
-# 
-# mean(highm[,2]/lowm[,2])
-# mean(highf[,2]/lowf[,2])
+comp.recap.L<-data.frame(time=rep(1:(nrow(summary.recap.L)/2)+1, times=2),
+                         mean.est=summary.recap.L$mean,
+                         lci.est=summary.recap.L$"2.5%",
+                         uci.est=summary.recap.L$"97.5%", 
+                         sex=rep(c('males','females'), each=(nrow(summary.recap.L)/2)),
+                         capt.gr=rep('low', times=nrow(summary.recap.L)))
 
 
 
-(LE_prob<-ggplot(data=comp.recap,
-       aes(y=mean.est,
-           x=time+1990,
-           col=sex,
-           shape=capt.gr))+
-  geom_errorbar(aes(ymax=uci.est,ymin=lci.est), width=0.5)+
-  geom_point(size=2)+
-  geom_line()+
-  scale_color_discrete(type=c('#94bcaa','#568F8B'),name='Capturability\nGroup', labels=c('females high','males high','females low', 'males low'))+
-  scale_y_continuous(name='Live encounter probability')+
-  scale_x_continuous(name='Year',breaks = seq(from=1990, to=2020, by=5))+
-  theme_classic()+
-  theme(legend.position = 'none'))
+all.recaps<-rbind(comp.recap.H,comp.recap.L)
 
-#ggsave(LE_prob,file='~/Doc/MSs/MS_mismatch_juveniles/MS/figures/live encounter probabilities.JPG', width=6, height=6)
+#Specs for figure text
+ax_text_size=40
+ax_title_size=48
+text_font='Selawik'
 
-#Recoveries
+#Plot figure
+(LE_prob<-ggplot(data=all.recaps,
+                 aes(y=mean.est,
+                     x=time+1990,
+                     col=sex,
+                     shape=capt.gr))+
+    geom_errorbar(aes(ymax=uci.est,ymin=lci.est), width=0.5)+
+    geom_point(size=2)+
+    geom_line()+
+    scale_color_discrete(type=c('#F6BA00','#568F8B'),name='Capturability\nGroup', labels=c('females high','males high','females low', 'males low'))+
+    scale_y_continuous(name='Live encounter probability')+
+    scale_x_continuous(name='Year',breaks = seq(from=1990, to=2020, by=5))+
+    theme_classic()+
+    theme(legend.position = 'none',
+          text=element_text(family=text_font, lineheight = 0.8),
+          plot.tag=element_text(size=ax_text_size),
+          axis.text=element_text(size=ax_text_size, colour="black"),
+          axis.title=element_text(size=ax_title_size, colour="black", face='bold')))
+
+ggsave(LE_prob,file='figures/figS3-1_live_encounter.png', width=6, height=6)
+
+
+
+# Figure S3.2 recovery probabilities ====
+# Summarize MCMC samples
+# High recapture group
 (summary.recov<-MCMCsummary(mcmc_results_burned, params=c('r.ad','r.juv')))
 
-comp.recov<-data.frame(time=rep(2:((nrow(summary.recov)+2)/2), times=2),par=rep(c('ad','juv'), each=nrow(summary.recov)/2),mean.est=summary.recov$mean,lci.est=summary.recov$"2.5%",uci.est=summary.recov$"97.5%")
+#Create data frame with results
+comp.recov<-data.frame(time=rep(2:((nrow(summary.recov)+2)/2), times=2),
+                       par=rep(c('ad','juv'), each=nrow(summary.recov)/2),
+                       mean.est=summary.recov$mean,
+                       lci.est=summary.recov$"2.5%",
+                       uci.est=summary.recov$"97.5%")
+
+
+#Specs for figure text
+ax_text_size=40
+ax_title_size=48
+text_font='Selawik'
+
+#Plot figure
+(recov_prob<-ggplot(data=comp.recov,
+               aes(y=mean.est,
+                   x=time+1989, col=par))+
+    geom_point(size=2)+
+    geom_line()+
+    geom_errorbar(aes(ymax=uci.est,ymin=lci.est), width=0.5)+
+    scale_y_continuous(limits=c(0,0.4), name='Dead recovery probability')+
+    scale_x_continuous(name='Year',breaks = seq(from=1990, to=2020, by=5))+
+    scale_color_discrete(type=c('#F28E2B','#4E79A7'))+
+    theme_classic()+
+    theme(legend.position = 'none',
+          text=element_text(family=text_font, lineheight = 0.8),
+          plot.tag=element_text(size=ax_text_size),
+          axis.text=element_text(size=ax_text_size, colour="black"),
+          axis.title=element_text(size=ax_title_size, colour="black", face='bold')))
+
+ggsave(recov_prob,file='figures/figS3-2_dead_recoveries.png', width=6, height=6)
 
 
 
+
+# Compute numbers reported in the results section ====
+
+#Compute live encounter probability comparisons of sex and capture group
+all.recaps%>%filter(par%in%c('p.high.f','p.high.m'))
+
+#Isolate capture probabilities for each sex x capt.gr group
+highm<-all.recaps%>%filter(capt.gr%in%c('high'), sex=='males')
+highf<-all.recaps%>%filter(capt.gr%in%c('low'), sex=='females')
+
+lowm<-all.recaps%>%filter(capt.gr%in%c('low'), sex=='males')
+lowf<-all.recaps%>%filter(capt.gr%in%c('low'), sex=='females')
+
+#Compute comparisons
+mean(highf[,2]/highm[,2])
+mean(lowf[,2]/lowm[,2])
+
+mean(highm[,2]/lowm[,2])
+mean(highf[,2]/lowf[,2])
+
+
+#Compute dead recovery comparisons between age classes 
+#DF with recoveries for adults and juveniles
 df.comp<-data.frame(time=2:30, mean.est.ad=comp.recov$mean.est[1:29], mean.est.juv=comp.recov$mean.est[30:58])
 
+#Mean of annual comparisons
 df.comp%>%
-  mutate(prop=mean.est.ad/mean.est.juv)%>%
+  mutate(prop=mean.est.juv/mean.est.ad)%>%
   pull(prop)%>%
   mean()
 
-
+#Divide sd of annual means for juveniles by that of adults to compare how much more temporally variable probabilities are for juvs than for adults
 df.comp%>%
   pull(mean.est.ad)%>%
   sd()->vad
@@ -304,166 +388,17 @@ df.comp%>%
 
 vjv/vad
 
-(recov<-ggplot(data=comp.recov,
-       aes(y=mean.est,
-           x=time+1989, col=par))+
-  geom_point(size=2)+
-  geom_line()+
-  geom_errorbar(aes(ymax=uci.est,ymin=lci.est), width=0.5)+
-  scale_y_continuous(limits=c(0,0.4), name='Recovery probability')+
-  scale_x_continuous(name='Year',breaks = seq(from=1990, to=2020, by=5))+
-  scale_color_discrete(type=c('#F28E2B','#4E79A7'))+
-  theme_classic()+
-  theme(legend.position='none'))
-  #geom_point(aes(y=sim), col='red')+
-  #geom_line(aes(y=sim), col='red')+
+#Compute SE of annual mean survival
+comp.survival%>%filter(parameter=='juveniles')%>%pull(mean.est)%>%sd(na.rm=T)
+comp.survival%>%filter(parameter=='adults')%>%pull(mean.est)%>%sd(na.rm=T)
 
-#ggsave(recov,file='~/Doc/MSs/MS_mismatch_juveniles/MS/figures/recovery probabilities.JPG', width=6, height=6)
+#Compute betas
+#Effect of hunting regulation periods
+MCMCsummary(mcmc_results_burned, params='beta.hunt.ad') #For adults
+MCMCsummary(mcmc_results_burned, params='beta.hunt.juv') #For juveniles
 
 
-# MODEL<-"m28_H"
-# 
-# 
-# recovs_col_effect<-read_csv2('~/Doc/Survival_analysis/analyse_effet_collier/survival_only/results_locked_heterogeneity/resultats_R/m28_H.csv', col_types = 'ciiiiiidddd')%>%
-#   dplyr::rename(LCI='CI-', UCI='CI+')%>%
-#   mutate(Time=Time+1989)%>%
-#   filter(Parameters %in% c('E'))%>%
-#   mutate(State=ifelse( To==2,'Recap',ifelse( To==3,'Resight',ifelse(From==5,'rec.band', ifelse(From==6,'rec.col', 'ERROR')))))%>% 
-#   filter(To==4,From %in% c(5))%>%
-#   dplyr::select(time=Time,Estimates,LCI,UCI)
-# 
-# 
-# 
-# compare_with_col<-comp.recov%>%
-#   filter(par=='ad')%>%
-#   mutate(time=time+1989)%>%
-#   left_join(recovs_col_effect, by='time')
-# 
-# 
-# 
-# ggplot(data=compare_with_col,
-#        aes(y=mean.est,
-#            x=time))+
-#   geom_point()+
-#   geom_line()+
-#   geom_errorbar(aes(ymax=uci.est,ymin=lci.est), width=0.5)+
-#   
-#   geom_point(aes(y=Estimates), col='blue')+
-#   geom_line(aes(y=Estimates), col='blue')+
-#   geom_errorbar(aes(ymax=UCI,ymin=LCI), col='blue', width=0.5)+
-#   scale_y_continuous(limits=c(0,1))+
-#   #geom_point(aes(y=sim), col='red')+
-#   #geom_line(aes(y=sim), col='red')+
-#   ggtitle(label='recoveries')
-# 
-
-
-MCMCtrace(mcmc_results_burned, params=c('phi.A','sigma.phiA','phi.J','sigma.phiJ'), iter=dim1-burn, pdf=F)
-#Survie adulte ####
-(summary.survie<-MCMCsummary(mcmc_results_burned, params=c('Sa','Sj.t')))
-summary.survie<-bind_rows(summary.survie[1:29,],summary.survie[30,],summary.survie[30:57,])
-summary.survie[30,]<-NA
-
-comp.survival<-data.frame(parameter=rep(c('adultes','jeunes'), each=nrow(summary.survie)/2),
-                          time=rep(1:(nrow(summary.survie)/2),times=2),
-                          #sim=c(actual.survival$'Survie adultes',actual.survival$'Survie jeunes'),
-                          mean.est=summary.survie$mean,
-                          lci.est=summary.survie$"2.5%",
-                          uci.est=summary.survie$"97.5%")
-
-comp.survival%>%filter(parameter=='jeunes')%>%pull(mean.est)%>%sd(na.rm=T)
-comp.survival%>%filter(parameter=='adultes')%>%pull(mean.est)%>%sd(na.rm=T)
-
-#Graph adult survival
-ggplot(data=comp.survival%>%filter(parameter=='adultes'),
-       aes(y=mean.est,
-           x=time))+
-  geom_point()+
-  geom_line()+
-  geom_errorbar(aes(ymax=uci.est,ymin=lci.est), width=0.5)
-  #geom_point(aes(y=sim), col='red')+
-  #geom_line(aes(y=sim), col='red')
-
-#Graph juvenile survival
-ggplot()+
-  geom_point(data=comp.survival%>%
-               mutate(year=time+1989)%>%
-               filter(parameter=='jeunes'),
-             aes(y=mean.est,
-                 x=time+1989))+
-  geom_line(data=comp.survival%>%
-              mutate(year=time+1989)%>%
-              filter(parameter=='jeunes'),
-            aes(y=mean.est,
-                x=time+1989))+
-  
-  geom_errorbar(data=comp.survival%>%
-                  mutate(year=time+1989)%>%
-                  filter(parameter=='jeunes'),aes(y=mean.est,
-                                                  x=time+1989,ymax=uci.est,ymin=lci.est), width=0.5)+
-  geom_point(data=mean.sim%>%filter(Time<2018),aes(x=Time, y=Estimates))+
-  geom_line(data=mean.sim%>%filter(Time<2018),aes(x=Time, y=Estimates))+
-  geom_errorbar(data=mean.sim%>%filter(Time<2018),aes(x=Time, ymin=LCI, ymax=UCI), width=0.3)
-
-
-mean.sim%>%filter(Time<2018)%>%pull(Estimates)%>%sd()
-comp.survival%>%mutate(year=time+1989)%>%filter(parameter=='jeunes')%>%pull(mean.est)%>%sd(na.rm=T)
-
-ggplot(data=comp.survival%>%
-         mutate(year=time+1989)%>%
-         filter(parameter=='jeunes',
-                year<2002),
-       aes(y=mean.est,
-           x=time+1989))+
-  geom_point()+
-  geom_line()+
-  geom_point(data=comp.survival2%>%
-               mutate(year=time+1989)%>%
-               filter(parameter=='jeunes',
-                      year<2002),
-             aes(y=mean.est,
-                 x=time+1989), col='green')+
-  geom_line(data=comp.survival2%>%
-              mutate(year=time+1989)%>%
-              filter(parameter=='jeunes',
-                     year<2002),
-            aes(y=mean.est,
-                x=time+1989), col='green')+
-  geom_errorbar(aes(ymax=uci.est,ymin=lci.est), width=0.5)+
-geom_errorbar(data=comp.survival2%>%
-                mutate(year=time+1989)%>%
-                filter(parameter=='jeunes',
-                       year<2002),aes(ymax=uci.est,ymin=lci.est), width=0.5, col='green')
-
-  #geom_point(aes(y=sim), col='red')+
-  #geom_line(aes(y=sim), col='red')
-MCMCtrace(mcmc_results_burned, params=c('phi.A', 'sigma.phiA'), pdf=F, iter=dim1-burn)
-MCMCsummary(mcmc_results_burned, params=c('phi.A', 'sigma.phiA'))
-(survival_all<-ggplot(data=comp.survival,
-       aes(y=mean.est,
-           x=time+1989,
-           col=parameter))+
-    geom_vline(xintercept = 1997.5, lty=2)+
-    geom_vline(xintercept = 2007.5, lty=2)+
-  annotate(geom = 'text', x=1993, y=0.65, label = 'Historical hunting\nregulations' )+
-  annotate(geom = 'text', x=2002.5, y=0.65, label = 'Special hunting\nregulations in\nCanada only' )+
-  annotate(geom = 'text', x=2013.25, y=0.65, label = 'Special hunting\nregulations in\nCanada and the USA' )+
-  
-  geom_point(size=2)+
-  geom_line()+
-  scale_color_discrete(type=c('#F28E2B','#4E79A7'))+
-  scale_y_continuous(name='Annual survival probability \n')+
-  scale_x_continuous(name='\n Year',breaks = seq(from=1990, to=2020, by=5))+
-  geom_errorbar(aes(ymax=uci.est,ymin=lci.est), width=0.5)+
-  theme_classic()+
-  theme(legend.position='none',
-        axis.text = element_text(size=10),
-        axis.title = element_text(size=12)))#+
- 
-ggsave(survival_all,file='~/Doc/MSs/MS_mismatch_juveniles/MS/figures/survival.pdf', width=6, height=6)
-
-mms<-mean(check_ms_effect$mean_ms_wbtg, na.rm=T)
-sdms<-sd(check_ms_effect$mean_ms_wbtg, na.rm=T)
+##############################################
 
 # CH.TRUE<-sim.data$CH.TRUE
 # CH<-sim.data$CH
@@ -635,7 +570,7 @@ sdms<-sd(check_ms_effect$mean_ms_wbtg, na.rm=T)
                                                            'paH','paE')))
 n.occasions<-nrow(summary.survie)/2
 comp.hetero<-data.frame(parameter=rep(c('pjEm','pjEf','pjHm','pjHf','pjLm','pjLf',
-                                       'paHm','paHf','paEm','paEf'), each=n.occasions-1),
+                                        'paHm','paHf','paEm','paEf'), each=n.occasions-1),
                         categ=rep(c('Emigration','Emigration','Observability','Observability','Observability','Observability','Observability','Observability','Emigration','Emigration'), each=n.occasions-1),
                         # sim=c(T.emigr.jm,T.emigr.jf,
                         #       T.pjH.m,T.pjH.f,
@@ -668,12 +603,12 @@ summary.hetero$parameter<-c('Emigration juvenile males',
 
 
 emigr<-ggplot(data=summary.hetero%>%filter(str_detect(parameter,pattern='Emigr')),
-       aes(y=mean,
-           x=parameter))+
+              aes(y=mean,
+                  x=parameter))+
   geom_point()+
   geom_errorbar(aes(ymax=UCI,ymin=LCI), width=0.1)+
   scale_x_discrete(name='', labels=c('Adult females','Adult males',
-                                                      'Juvenile females','Juvenile males'))+
+                                     'Juvenile females','Juvenile males'))+
   # #geom_jitter(aes(y=sim), col='red', width=0.1, pch=4, alpha=0.3)+
   #geom_point(aes(x=parameter, y=mean.sim), col='red',size=2)+
   #geom_errorbar(aes(ymax=mean.sim+1.96*sd.sim, ymin=mean.sim-1.96*sd.sim), width=0.1, col='red')+
@@ -683,9 +618,9 @@ ggsave(emigr, file='~/Doc/MSs/MS_mismatch_juveniles/MS/figures/emigration.pdf', 
 
 
 obs.gr<-ggplot(data=summary.hetero%>%filter(str_detect(parameter,pattern='Obs'),
-                                    str_detect(parameter,pattern='high')),
-       aes(y=mean,
-           x=parameter))+
+                                            str_detect(parameter,pattern='high')),
+               aes(y=mean,
+                   x=parameter))+
   geom_point()+
   geom_errorbar(aes(ymax=UCI,ymin=LCI), width=0.1)+
   scale_x_discrete(name='', labels=c('Adult females','Adult males',
@@ -704,7 +639,7 @@ ggsave(fig.het, file='~/Doc/MSs/MS_mismatch_juveniles/MS/figures/het.pdf', width
 
 
 MCMCtrace(mcmc_results_burned, params=c('pjE','pjH','pjL',
-                                          'paH','beta.p.f','beta.p.L','paE'), pdf=F)
+                                        'paH','beta.p.f','beta.p.L','paE'), pdf=F)
 #Make sure probabilities add up to 1
 sum(summary.hetero$mean[c(1,3,5)]) #Juvenile males
 sum(summary.hetero$mean[c(2,4,6)]) #Juvenile females
@@ -772,16 +707,18 @@ check_ms_effect<-mean_mismatch%>%
   rename(surv.mean=mean.est,surv.lci=lci.est,surv.uci=uci.est)%>%
   left_join(comp.ms,by='time')
 
-#Predictions directly from MCMC chains
-preds_mismatch_effect<-rbind(mcmc_results_burned$chain1[,1:100],mcmc_results_burned$chain2[,1:100],mcmc_results_burned$chain2[,1:100])
-#preds_mismatch_effect<-rbind(mcmc_results_burned$chain2[,1:100],mcmc_results_burned$chain2[,1:100])
 
-#Keep only 95% of samples
-vals<-apply(preds_mismatch_effect, MARGIN = 2, FUN = function(x){sort(x)[c(round(0.025*length(x)),round(0.5*length(x)),round(0.975*length(x)))]} )
 
-#Compute confidence intervals for mismatch predictions
-CI_mismatch<-pivot_longer(as.data.frame(vals),names_to='xvalue', cols=c(1:100))
-CI_mismatch<-data.frame(LCI=CI_mismatch[1:100,2],mean=CI_mismatch[101:200,2],UCI=CI_mismatch[201:300,2])
+preds_mismatch<-MCMCsummary(mcmc_results_burned, params='S.pred.ms')%>%
+  dplyr::select(LCI=`2.5%`,mean,UCI=`97.5%`)
+
+
+#Compute mismatch values used for these survival predictions
+ind.mismatch<-goose.data$mismatch[which(age==1)]
+
+range.mismatch.yr<-seq(from=(min(ind.mismatch[ID.ms.kwn])-scale.ms.mean)/scale.ms.sd, 
+                       to=(max(ind.mismatch[ID.ms.kwn])-scale.ms.mean)/scale.ms.sd, 
+                       length.out=100)
 
 #Compute range of mismatch for predictions used in model
 range.mismatch.scaled<-seq(from=(min(mismatch)-scale.ms.mean)/scale.ms.sd, to=(max(mismatch)-scale.ms.mean)/scale.ms.sd, length.out=100)
@@ -793,7 +730,7 @@ names(effect_mismatch)<-c('LCI','mean','UCI','range_mismatch.scaled')
 #Compute the simulated effect based on the parameter used and the range of mismatch values fed to model
 effect_mismatch<-effect_mismatch%>%
   mutate(mismatch_original=range_mismatch.scaled*scale.ms.sd+scale.ms.mean)#%>%
-  #mutate(sim_effect=plogis(-0.29+range_mismatch.scaled*-0.479))
+#mutate(sim_effect=plogis(-0.29+range_mismatch.scaled*-0.479))
 
 
 
@@ -851,14 +788,14 @@ fig<-plot_ly(z=s.predz) %>%
   add_surface(alpha=0.5)%>%
   add_trace(data = s.pred,  x=s.pred$ms.scaled, y=s.pred$peakN.scaled, z=s.pred$survival, type="gridlines", color=s.pred$survival)
 
-  layout(xaxis = list(title = 'Mismatch'), 
-         yaxis = list(title = 'Phenology'), 
-         legend = list(title=list(text='Survival')))
+layout(xaxis = list(title = 'Mismatch'), 
+       yaxis = list(title = 'Phenology'), 
+       legend = list(title=list(text='Survival')))
 
 
 
 library(lattice)
-  trellis.par.set(canonical.theme(color = FALSE))
+trellis.par.set(canonical.theme(color = FALSE))
 wireframe(s.predz, row.values = ms.scaledz*scale.ms.sd+scale.ms.mean, column.values = peakN.scaledz*sd(pheno$peakN)+mean(pheno$peakN), zlab = 'Survival', xlab="Mismatch", ylab='Spring \nphenology',
           drape=T,screen = list(z = -40, x = -60))
 
@@ -876,8 +813,8 @@ persp(x = ms.scaledz, y=peakN.scaledz, z=s.predz,theta = 45, phi=30,zlab = 'surv
 
 #Plot mismatch effect estimated vs the one simulated
 Fig2<-ggplot(effect_mismatch,
-       aes(x=mismatch_original,
-           y=(mean)))+
+             aes(x=mismatch_original,
+                 y=(mean)))+
   geom_line()+
   #geom_line(aes(y=sim_effect), col='red', lty=2)+
   geom_ribbon(aes(ymax=UCI, ymin=LCI), alpha=0.3)+
@@ -887,7 +824,7 @@ Fig2<-ggplot(effect_mismatch,
   geom_errorbar(data=check_ms_effect, aes(x=ms.mean.est,y=surv.mean, ymin=surv.lci,ymax=surv.uci))+
   #geom_smooth(data=check_ms_effect, aes(x=ms.mean.est,y=surv.mean), method=lm)+
   theme_classic()
-  #geom_point(data=check_ms_effect, aes(x=mean_ms_wbtg,y=surv.mean), col='red')
+#geom_point(data=check_ms_effect, aes(x=mean_ms_wbtg,y=surv.mean), col='red')
 
 ggsave(Fig2, file='~/Doc/MSs/MS_mismatch_juveniles/MS/figures/Survival vs mismatch.JPG', height=5, width=6)
 
@@ -915,12 +852,12 @@ ggplot(effect_mismatch,
   geom_ribbon(aes(ymax=UCI, ymin=LCI), alpha=0.3)+
   scale_x_continuous(name='Mismatch between peak plant quality index and hatching date (days)')+
   scale_y_continuous(name='Juvenile survival')
-  # geom_point(data=check_ms_effect, aes(x=ms.mean.est,y=surv.mean, col=year))+
-  # geom_errorbar(data=check_ms_effect, aes(x=ms.mean.est,y=surv.mean, ymin=surv.lci,ymax=surv.uci))+
-  # ggtitle(label='ANALYSE Données réelles')+
-  geom_smooth(data=check_ms_effect, aes(x=ms.mean.est,y=surv.mean), method=lm)
+# geom_point(data=check_ms_effect, aes(x=ms.mean.est,y=surv.mean, col=year))+
+# geom_errorbar(data=check_ms_effect, aes(x=ms.mean.est,y=surv.mean, ymin=surv.lci,ymax=surv.uci))+
+# ggtitle(label='ANALYSE Données réelles')+
+geom_smooth(data=check_ms_effect, aes(x=ms.mean.est,y=surv.mean), method=lm)
 #geom_point(data=check_ms_effect, aes(x=mean_ms_wbtg,y=surv.mean), col='red')
-  
+
 #geom_point(data=check_ms_effect, aes(x=average_mismatch,y=sim), col='red')
 
 
@@ -930,30 +867,30 @@ ggplot(check_ms_effect%>%filter(year>1990),
            col=as.factor(year)))+
   geom_point()+
   geom_errorbar(data=check_ms_effect%>%filter(year>1990)%>%mutate(period=ifelse(year<2000,1,0)), aes(ymin=surv.lci,ymax=surv.uci))+
- geom_smooth(method=lm)+
+  geom_smooth(method=lm)+
   geom_line(data=effect_mismatch%>%mutate(period=0),aes(x=mismatch_original,y=mean), lty=2)+
   geom_ribbon(data=effect_mismatch%>%mutate(period=0),aes(x=mismatch_original,y=mean,ymax=UCI, ymin=LCI), alpha=0.3)+
   scale_x_continuous(name='Mismatch (days)')+
   scale_y_continuous(name='Juvenile survival')
-  geom_point(data=check_ms_effect, aes(x=mean_ms_wbtg,y=surv.mean), col='green')
+geom_point(data=check_ms_effect, aes(x=mean_ms_wbtg,y=surv.mean), col='green')
 #geom_point(data=check_ms_effect, aes(x=average_mismatch,y=sim), col='red')
 
-  ggplot(check_ms_effect%>%left_join(pheno, by='year'),
-         aes(x=peakN,
-             y=surv.mean))+
-    geom_point()+
-    geom_errorbar(data=check_ms_effect%>%left_join(pheno, by='year')%>%filter(year>1990)%>%mutate(period=ifelse(year<2000,1,0)), aes(ymin=surv.lci,ymax=surv.uci))+
-    geom_smooth(method=lm)+
-    #geom_line(data=effect_mismatch%>%mutate(period=0),aes(x=mismatch_original,y=mean), lty=2)+
-    #geom_ribbon(data=effect_mismatch%>%mutate(period=0),aes(x=mismatch_original,y=mean,ymax=UCI, ymin=LCI), alpha=0.3)+
-    scale_x_continuous(name='Phenology (days)')+
-    scale_y_continuous(name='Juvenile survival')
-  
-  
-  
-  
-  
-  
+ggplot(check_ms_effect%>%left_join(pheno, by='year'),
+       aes(x=peakN,
+           y=surv.mean))+
+  geom_point()+
+  geom_errorbar(data=check_ms_effect%>%left_join(pheno, by='year')%>%filter(year>1990)%>%mutate(period=ifelse(year<2000,1,0)), aes(ymin=surv.lci,ymax=surv.uci))+
+  geom_smooth(method=lm)+
+  #geom_line(data=effect_mismatch%>%mutate(period=0),aes(x=mismatch_original,y=mean), lty=2)+
+  #geom_ribbon(data=effect_mismatch%>%mutate(period=0),aes(x=mismatch_original,y=mean,ymax=UCI, ymin=LCI), alpha=0.3)+
+  scale_x_continuous(name='Phenology (days)')+
+  scale_y_continuous(name='Juvenile survival')
+
+
+
+
+
+
 
 # ggplot(check_ms_effect%>%
 #          mutate(hunt=ifelse(time<14,'nohunt','with hunt')),
@@ -977,7 +914,7 @@ ggplot(data=check_ms_effect,
   geom_line()+
   geom_point(aes(y=mean_ms_wbtg), col='blue')+
   geom_errorbar(aes(y=mean_ms_wbtg, ymax=mean_ms_wbtg+1.96*sd_ms_wbtg, ymin=mean_ms_wbtg-1.96*sd_ms_wbtg), col='blue')
-  
+
 
 
 
@@ -1051,7 +988,7 @@ summary(lm(data=pheno, med_hatch~peakN))
 
 
 comp_ms_raneff<-data.frame(re.y=random_time_effect$mean[2:29], ms=est.mismatch$mean, sd_ms=sd_ms, pheno_h=med_hatch[2:29],pheno_N=check_ms_effect$peakN[2:29])
-  
+
 
 ggplot(goose.data, aes(y=mismatch, x=peakN, col=year))+
   geom_jitter(alpha=0.4, width=0.3, height=0.2)+
@@ -1153,177 +1090,177 @@ goose.data%>%
 
 
 ######################################################################################
-  #Mismatch bin
+#Mismatch bin
 ######################################################################################
-  all.data<-readRDS("~/Doc/juvmismatch/data/capt_hist_AY_1990_2019_measures_pheno.RDS")
-  
-  #Annual date of peak nitrogen in plants
-  peakN<-all.data$N.dat
-  
-  # Compute time of first capture for each individual
-  get.first <- function(x) min(which(x!=0))
-  f.all <- apply(all.data$capt.hist.final[2:31], 1, get.first)
-  
-  #Ientify ID of birds marked on last occasion and remove them as they are not informative for survival analysis
-  marked.last.occ<-which(f.all==30)
-  goose.data<-all.data$capt.hist.final[-marked.last.occ,]
-  
-  #Sample data to test if model runs on small # of birds
-  #####################################################################################################################################
-  # goose.wbtgs<-goose.data[which(goose.data$WT==1),][seq(1,2312,length.out=1000),]
-  # table(goose.wbtgs$year)
-  # 
-  # goose.data<-goose.data[seq(1,nrow(goose.data), length.out=1000),]
-  # 
-  # goose.data<-rbind(goose.wbtgs,goose.data)
-  #####################################################################################################################################
-  
-  
-  #Capture history
-  CH<-goose.data[,2:31]
-  
-  #Determine occasion of marking for each individual
-  get.first <- function(x) min(which(x!=0))
-  f <- as.vector(apply(CH, 1, get.first))
-  
-  
-  #Compute number of individuals
-  nind<-dim(goose.data)[1]
-  
-  #Define time indices for each period with different hunting regulations
-  period1<-1:8     #Historical hunting regulations (1990-1998)
-  period2<-9:18    #Special measures in Canada only (1998-2008)
-  period3<-19:30   #Special measures in Canada and the USA (2009-2019)
-  
-  #Determine sex of each individual (1 male; 2 female) from group number
-  sex<-ifelse(goose.data$group%in%c(1,3),1,2)
-  table(sex)
-  
-  #Determine # of occasions
-  n.occasions <- dim(CH)[2]
-  
-  
-  #Get ages of individuals
-  age<-ifelse(goose.data$ageB=='ad',2,1)
-  #Get lineID of juveniles
-  juv <- which(age==1)
-  ad  <- which(age==2)
-  
-  
-  
-  
-  # test.list<-list()
-  # 
-  # test.list[[1]]<-c(1,2,3,4,5)
-  # names(test.list)<-'v1'
-  # 
-  # 
-  # 
-  # 
-  # 
-  # K <- max(2:(n.occasions-1))
-  # f.juv.list <- lapply(2:K, function(k) nimbleType(name = paste0('v',k), type = 'double', dim = length(juv.list[[k]])))
-  # f.juv.list_def <- nimbleList(f.juv.list)
-  # argList <- lapply(2:K, function(k) juv.list[[k]])
-  # names(argList) <- paste0('v', 2:K)
-  # f.juv.index <- do.call(f.juv.list_def$new, argList)
-  
-  
-  ind.mismatch<-goose.data$mismatch[which(age==1)]
-  
-  #Remove mismatch info for some individuals
-  #ind.mismatch[samp.mask]<-NA #mismatch by ID position
-  ID.ms.kwn <- which(goose.data$WT==1)
-  ID.ms.unk<-c(which(goose.data$WT==0),ad)
-  
-  #first.z<-IS
-  #Get initial observation
-  #first.y<-apply(CH,1,get.z.y)
-  
-  
-  # Recode CH matrix: note, a 0 is not allowed!
-  # 1 = alive and in study are, 2 = recovered dead, 3 = not seen or recovered
-  rCH <- CH # Recoded CH
-  rCH[rCH==0] <- 3
-  
-  
-  #Now using scaled approximation since only going to predict in the range of known values anyway
-  average_yearly_mismatch<-rep(NA, times=max(unique(f)))
-  for(t in 1:max(f)){
-    
-    ID_yr_t<-which(f[ID.ms.kwn]==t)
-    
-    average_yearly_mismatch[t]<-mean(ind.mismatch[ID.ms.kwn][ID_yr_t])
-    
-    
-  }
-  
-  #No webtags in 1990, and no primaries measured, pretty much impossible to estimate juvenile survival in that year. Just dont make predictions for 1990 for juvies I guess. 
-  average_yearly_mismatch[1]<-mean(average_yearly_mismatch[2:max(unique(f))])
-  
-  
-  #Scaling now done in the model 
-  #mean_ms<-(average_yearly_mismatch$mean.ms-scale.mis.mean)/scale.mis.sd #to predict actual yearly survival
-  
-  #scale.mis.yr.mean<-mean(average_yearly_mismatch)
-  #scale.mis.yr.sd<-sd(average_yearly_mismatch)
-  #mismatch.yr.scaled<-(average_yearly_mismatch-scale.mis.yr.mean)/scale.mis.yr.sd
-  
-  #scale(ind.mismatch[ID.ms.kwn])
-  
-  #Deal with discretized mismatch values
-  #Define a mean and sd that are generally in the vicinity of real values to do some scaling
-  scale.ms.mean<-10.9
-  scale.ms.sd<-5.9
-  
-  #Create some potential integer mismatch values
-  pot.ms.vals<-seq(from=-35, to=75)
-  
-  #'Approx' scale them with some mean and sd that will be generated by the data
-  scaled.pot.ms<-(pot.ms.vals-scale.ms.mean)/scale.ms.sd
-  
-  #Create index for each of those values
-  index.ms.values<-pot.ms.vals-min(pot.ms.vals)+1
-  
-  #Create vector to classify individual mismatch values (ranging from -30 to 70) into bins of 3 days
-  ms.class.vec<-rep(NA, times=length(scaled.pot.ms))
-  
-  ms.class.vec[1:30]<-1
-  range.possible.mismatch<-c(-5:33)
-  df.range.possible.mismatch<- data.frame(real.values=range.possible.mismatch,
-                                          reclass=c(2,2,2,2,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6,7,7,7,7,7,8,8,8,8,8,9,9,9,9,9,10,10,10,10,10))
-  ms.class.vec[which(pot.ms.vals %in% range.possible.mismatch)]<-df.range.possible.mismatch$reclass
-  ms.class.vec[(which(pot.ms.vals == max(range.possible.mismatch))+1):length(ms.class.vec)]<-11
-  
-  
-  #Compute mean of scaled ms value for each mismatch bin
-  info.bin.ms<-data.frame(real.ms=pot.ms.vals,scaled_ms=scaled.pot.ms, reclass.val=ms.class.vec)
-  
-  average.bin.ms.scaled<-rep(NA, times=length(unique(ms.class.vec)))
-  
-  for(i in unique(ms.class.vec)){
-    average.bin.ms.scaled[i]<-mean(info.bin.ms$scaled_ms[which(info.bin.ms$reclass.val==i)])
-  }
-  
-  # mean of mcmc samples for mismatch values >33 = 36, so we use scaled value of mismatch = 36 to plug in for all mismatches >33
-  # Similarly, we use mismatch for -7 for all mismatch values < -5
-  average.bin.ms.scaled[c(1,11)]<-c(-3.10,3.77)
-  
+all.data<-readRDS("~/Doc/juvmismatch/data/capt_hist_AY_1990_2019_measures_pheno.RDS")
 
+#Annual date of peak nitrogen in plants
+peakN<-all.data$N.dat
+
+# Compute time of first capture for each individual
+get.first <- function(x) min(which(x!=0))
+f.all <- apply(all.data$capt.hist.final[2:31], 1, get.first)
+
+#Ientify ID of birds marked on last occasion and remove them as they are not informative for survival analysis
+marked.last.occ<-which(f.all==30)
+goose.data<-all.data$capt.hist.final[-marked.last.occ,]
+
+#Sample data to test if model runs on small # of birds
+#####################################################################################################################################
+# goose.wbtgs<-goose.data[which(goose.data$WT==1),][seq(1,2312,length.out=1000),]
+# table(goose.wbtgs$year)
+# 
+# goose.data<-goose.data[seq(1,nrow(goose.data), length.out=1000),]
+# 
+# goose.data<-rbind(goose.wbtgs,goose.data)
+#####################################################################################################################################
+
+
+#Capture history
+CH<-goose.data[,2:31]
+
+#Determine occasion of marking for each individual
+get.first <- function(x) min(which(x!=0))
+f <- as.vector(apply(CH, 1, get.first))
+
+
+#Compute number of individuals
+nind<-dim(goose.data)[1]
+
+#Define time indices for each period with different hunting regulations
+period1<-1:8     #Historical hunting regulations (1990-1998)
+period2<-9:18    #Special measures in Canada only (1998-2008)
+period3<-19:30   #Special measures in Canada and the USA (2009-2019)
+
+#Determine sex of each individual (1 male; 2 female) from group number
+sex<-ifelse(goose.data$group%in%c(1,3),1,2)
+table(sex)
+
+#Determine # of occasions
+n.occasions <- dim(CH)[2]
+
+
+#Get ages of individuals
+age<-ifelse(goose.data$ageB=='ad',2,1)
+#Get lineID of juveniles
+juv <- which(age==1)
+ad  <- which(age==2)
+
+
+
+
+# test.list<-list()
+# 
+# test.list[[1]]<-c(1,2,3,4,5)
+# names(test.list)<-'v1'
+# 
+# 
+# 
+# 
+# 
+# K <- max(2:(n.occasions-1))
+# f.juv.list <- lapply(2:K, function(k) nimbleType(name = paste0('v',k), type = 'double', dim = length(juv.list[[k]])))
+# f.juv.list_def <- nimbleList(f.juv.list)
+# argList <- lapply(2:K, function(k) juv.list[[k]])
+# names(argList) <- paste0('v', 2:K)
+# f.juv.index <- do.call(f.juv.list_def$new, argList)
+
+
+ind.mismatch<-goose.data$mismatch[which(age==1)]
+
+#Remove mismatch info for some individuals
+#ind.mismatch[samp.mask]<-NA #mismatch by ID position
+ID.ms.kwn <- which(goose.data$WT==1)
+ID.ms.unk<-c(which(goose.data$WT==0),ad)
+
+#first.z<-IS
+#Get initial observation
+#first.y<-apply(CH,1,get.z.y)
+
+
+# Recode CH matrix: note, a 0 is not allowed!
+# 1 = alive and in study are, 2 = recovered dead, 3 = not seen or recovered
+rCH <- CH # Recoded CH
+rCH[rCH==0] <- 3
+
+
+#Now using scaled approximation since only going to predict in the range of known values anyway
+average_yearly_mismatch<-rep(NA, times=max(unique(f)))
+for(t in 1:max(f)){
   
+  ID_yr_t<-which(f[ID.ms.kwn]==t)
+  
+  average_yearly_mismatch[t]<-mean(ind.mismatch[ID.ms.kwn][ID_yr_t])
+  
+  
+}
+
+#No webtags in 1990, and no primaries measured, pretty much impossible to estimate juvenile survival in that year. Just dont make predictions for 1990 for juvies I guess. 
+average_yearly_mismatch[1]<-mean(average_yearly_mismatch[2:max(unique(f))])
+
+
+#Scaling now done in the model 
+#mean_ms<-(average_yearly_mismatch$mean.ms-scale.mis.mean)/scale.mis.sd #to predict actual yearly survival
+
+#scale.mis.yr.mean<-mean(average_yearly_mismatch)
+#scale.mis.yr.sd<-sd(average_yearly_mismatch)
+#mismatch.yr.scaled<-(average_yearly_mismatch-scale.mis.yr.mean)/scale.mis.yr.sd
+
+#scale(ind.mismatch[ID.ms.kwn])
+
+#Deal with discretized mismatch values
+#Define a mean and sd that are generally in the vicinity of real values to do some scaling
+scale.ms.mean<-10.9
+scale.ms.sd<-5.9
+
+#Create some potential integer mismatch values
+pot.ms.vals<-seq(from=-35, to=75)
+
+#'Approx' scale them with some mean and sd that will be generated by the data
+scaled.pot.ms<-(pot.ms.vals-scale.ms.mean)/scale.ms.sd
+
+#Create index for each of those values
+index.ms.values<-pot.ms.vals-min(pot.ms.vals)+1
+
+#Create vector to classify individual mismatch values (ranging from -30 to 70) into bins of 3 days
+ms.class.vec<-rep(NA, times=length(scaled.pot.ms))
+
+ms.class.vec[1:30]<-1
+range.possible.mismatch<-c(-5:33)
+df.range.possible.mismatch<- data.frame(real.values=range.possible.mismatch,
+                                        reclass=c(2,2,2,2,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6,7,7,7,7,7,8,8,8,8,8,9,9,9,9,9,10,10,10,10,10))
+ms.class.vec[which(pot.ms.vals %in% range.possible.mismatch)]<-df.range.possible.mismatch$reclass
+ms.class.vec[(which(pot.ms.vals == max(range.possible.mismatch))+1):length(ms.class.vec)]<-11
+
+
+#Compute mean of scaled ms value for each mismatch bin
+info.bin.ms<-data.frame(real.ms=pot.ms.vals,scaled_ms=scaled.pot.ms, reclass.val=ms.class.vec)
+
+average.bin.ms.scaled<-rep(NA, times=length(unique(ms.class.vec)))
+
+for(i in unique(ms.class.vec)){
+  average.bin.ms.scaled[i]<-mean(info.bin.ms$scaled_ms[which(info.bin.ms$reclass.val==i)])
+}
+
+# mean of mcmc samples for mismatch values >33 = 36, so we use scaled value of mismatch = 36 to plug in for all mismatches >33
+# Similarly, we use mismatch for -7 for all mismatch values < -5
+average.bin.ms.scaled[c(1,11)]<-c(-3.10,3.77)
+
+
+
 #Mismatch effect bins
 summary.S.pred.ms.bin<-MCMCsummary(mcmc_out, params = 'S.pred.ms.bin')
-  
-  
+
+
 summary.S.pred.ms.bin<-summary.S.pred.ms.bin%>%
   dplyr::select(mean,lci="2.5%",uci="97.5%")%>%
   mutate(mean=(mean),
          lci=(lci),
          uci=(uci),
          mismatch=average.bin.ms.scaled*5.9+10.9)
-  
-  
-  
+
+
+
 ggplot(effect_mismatch,
        aes(x=mismatch_original,
            y=(mean)))+
@@ -1337,10 +1274,10 @@ ggplot(effect_mismatch,
   geom_point(data=summary.S.pred.ms.bin%>%filter(mismatch>-4, mismatch<32), aes(x=mismatch,y=mean), col='red',shape=2)+
   geom_errorbar(data=summary.S.pred.ms.bin%>%filter(mismatch>-4, mismatch<32), aes(x=mismatch,y=mean, ymin=lci,ymax=uci), col='red')+
   geom_smooth(data=check_ms_effect, aes(x=ms.mean.est,y=surv.mean),method=lm, lty=2)
-  
 
-  
-  
+
+
+
 
 #Check age preds
 #Load results from 3 chains
